@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Perfil de Usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Formulario de Perfil</h2>
+  <p>Complete los siguientes datos:</p>
+
+  <form [formGroup]="perfilForm" (ngSubmit)="submit()">
+
+    <!-- Campo Nombre -->
+    <ion-item [class.ion-invalid]="isFieldInvalid('nombre')">
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input 
+        type="text" 
+        formControlName="nombre"
+        placeholder="Ingrese su nombre">
+      </ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="isFieldInvalid('nombre')">
+      <small>{{ getErrorMessage('nombre') }}</small>
+    </ion-text>
+
+    <!-- Campo Apellido -->
+    <ion-item [class.ion-invalid]="isFieldInvalid('apellido')">
+      <ion-label position="floating">Apellido</ion-label>
+      <ion-input 
+        type="text" 
+        formControlName="apellido"
+        placeholder="Ingrese su apellido">
+      </ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="isFieldInvalid('apellido')">
+      <small>{{ getErrorMessage('apellido') }}</small>
+    </ion-text>
+
+    <!-- Campo Correo Electrónico -->
+    <ion-item [class.ion-invalid]="isFieldInvalid('correo')">
+      <ion-label position="floating">Correo Electrónico</ion-label>
+      <ion-input 
+        type="email" 
+        formControlName="correo"
+        placeholder="ejemplo@correo.com">
+      </ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="isFieldInvalid('correo')">
+      <small>{{ getErrorMessage('correo') }}</small>
+    </ion-text>
+
+    <ion-button 
+      expand="full" 
+      type="submit" 
+      color="primary"
+      class="ion-margin-top">
+      Enviar
+    </ion-button>
+  </form>
+
+  <ion-button 
+    expand="full" 
+    routerLink="/home"
+    color="secondary"
+    class="ion-margin-top">
+    Volver a Home
+  </ion-button>
+</ion-content>
